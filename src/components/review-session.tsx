@@ -26,6 +26,8 @@ export function ReviewSession({ cards }: { cards: Card[] }) {
     setMode("view");
     setError(null);
     setNotice(message);
+    // Volta ao início da página para começar a ler o próximo card.
+    window.scrollTo({ top: 0 });
   }
 
   function run<T>(action: () => Promise<{ ok: true; data: T } | { ok: false; error: string }>, onOk: (data: T) => void) {
